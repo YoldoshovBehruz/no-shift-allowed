@@ -1,0 +1,422 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://cutscenes_25d/ending_choice_cutscene.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="2_font"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="3_theme"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_sunset"]
+sky_top_color = Color(0.26, 0.14, 0.34, 1)
+sky_horizon_color = Color(0.96, 0.48, 0.24, 1)
+ground_bottom_color = Color(0.14, 0.10, 0.16, 1)
+ground_horizon_color = Color(0.68, 0.34, 0.20, 1)
+
+[sub_resource type="Sky" id="Sky_sunset"]
+sky_material = SubResource("SkyMat_sunset")
+
+[sub_resource type="Environment" id="Env_sunset"]
+background_mode = 2
+sky = SubResource("Sky_sunset")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.78, 0.56, 1)
+ambient_light_energy = 0.65
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.18
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_stasis"]
+sky_top_color = Color(0.76, 0.84, 0.90, 1)
+sky_horizon_color = Color(0.92, 0.95, 0.98, 1)
+ground_bottom_color = Color(0.54, 0.58, 0.62, 1)
+ground_horizon_color = Color(0.84, 0.88, 0.92, 1)
+
+[sub_resource type="Sky" id="Sky_stasis"]
+sky_material = SubResource("SkyMat_stasis")
+
+[sub_resource type="Environment" id="Env_stasis"]
+background_mode = 2
+sky = SubResource("Sky_stasis")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.92, 0.98, 1)
+ambient_light_energy = 0.82
+adjustment_enabled = true
+adjustment_saturation = 0.42
+
+[node name="EndingChoiceCutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="SplitContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="LeftViewportContainer" type="SubViewportContainer" parent="SplitContainer"]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+stretch = true
+
+[node name="LeftSubViewport" type="SubViewport" parent="SplitContainer/LeftViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 0
+screen_space_aa = 0
+canvas_item_default_texture_filter = 0
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="LeftWorld" type="Node3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport"]
+
+[node name="SunsetEnvironment" type="WorldEnvironment" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+environment = SubResource("Env_sunset")
+
+[node name="SunsetSun" type="DirectionalLight3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+transform = Transform3D(0.819152, 0.233091, -0.524148, 0, 0.913545, 0.406737, 0.573576, -0.333179, 0.748332, 0, 6, 0)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="AltarLight" type="OmniLight3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 2.25, 0.15)
+light_color = Color(1, 0.85, 0.52, 1)
+light_energy = 2.2
+omni_range = 10.0
+
+[node name="AltarCamera" type="Camera3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+transform = Transform3D(1, 0, 0, 0, 0.961262, 0.275637, 0, -0.275637, 0.961262, -42.1, 2.25, 6.2)
+current = true
+fov = 36.0
+
+[node name="SunsetCamera" type="Camera3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 3.2, 6.5)
+fov = 40.0
+
+[node name="AltarZone" type="Node3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0)
+
+[node name="SunsetVillage" type="Node3D" parent="SplitContainer/LeftViewportContainer/LeftSubViewport/LeftWorld"]
+
+[node name="RightViewportContainer" type="SubViewportContainer" parent="SplitContainer"]
+visible = false
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.0
+mouse_filter = 2
+stretch = true
+
+[node name="RightSubViewport" type="SubViewport" parent="SplitContainer/RightViewportContainer"]
+own_world_3d = true
+handle_input_locally = false
+msaa_3d = 0
+screen_space_aa = 0
+canvas_item_default_texture_filter = 0
+size = Vector2i(240, 270)
+render_target_update_mode = 4
+
+[node name="RightWorld" type="Node3D" parent="SplitContainer/RightViewportContainer/RightSubViewport"]
+
+[node name="StasisEnvironment" type="WorldEnvironment" parent="SplitContainer/RightViewportContainer/RightSubViewport/RightWorld"]
+environment = SubResource("Env_stasis")
+
+[node name="ColdSun" type="DirectionalLight3D" parent="SplitContainer/RightViewportContainer/RightSubViewport/RightWorld"]
+transform = Transform3D(0.965926, -0.246202, 0.08005, 0, 0.309017, 0.951057, -0.258819, -0.91865, 0.298487, 0, 8, 0)
+light_color = Color(0.88, 0.95, 1, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="StasisCamera" type="Camera3D" parent="SplitContainer/RightViewportContainer/RightSubViewport/RightWorld"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 3.2, 6.5)
+current = true
+fov = 40.0
+
+[node name="StasisVillage" type="Node3D" parent="SplitContainer/RightViewportContainer/RightSubViewport/RightWorld"]
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="ChoiceOverlay" type="Control" parent="HUDLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftChoicePane" type="Control" parent="HUDLayer/ChoiceOverlay"]
+clip_contents = true
+layout_mode = 0
+offset_right = 239.0
+offset_bottom = 270.0
+mouse_filter = 2
+
+[node name="LeftChoiceCard" type="PanelContainer" parent="HUDLayer/ChoiceOverlay/LeftChoicePane"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 184.0
+offset_right = 201.0
+offset_bottom = 238.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUDLayer/ChoiceOverlay/LeftChoicePane/LeftChoiceCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="HUDLayer/ChoiceOverlay/LeftChoicePane/LeftChoiceCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUDLayer/ChoiceOverlay/LeftChoicePane/LeftChoiceCard/Margin/VBox"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878431, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "RESTORE SHIFT"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubLabel" type="Label" parent="HUDLayer/ChoiceOverlay/LeftChoicePane/LeftChoiceCard/Margin/VBox"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "Living sunset"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RightChoicePane" type="Control" parent="HUDLayer/ChoiceOverlay"]
+clip_contents = true
+layout_mode = 0
+offset_left = 241.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+
+[node name="RightChoiceCard" type="PanelContainer" parent="HUDLayer/ChoiceOverlay/RightChoicePane"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 37.0
+offset_top = 184.0
+offset_right = 201.0
+offset_bottom = 238.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="HUDLayer/ChoiceOverlay/RightChoicePane/RightChoiceCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="HUDLayer/ChoiceOverlay/RightChoicePane/RightChoiceCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="HUDLayer/ChoiceOverlay/RightChoicePane/RightChoiceCard/Margin/VBox"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84, 0.94, 1, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "KEEP [ ]"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SubLabel" type="Label" parent="HUDLayer/ChoiceOverlay/RightChoicePane/RightChoiceCard/Margin/VBox"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.86, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "Eternal noon"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DividerLine" type="ColorRect" parent="HUDLayer"]
+visible = false
+offset_left = 239.0
+offset_right = 241.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.96, 0.98, 1, 0.92)
+
+[node name="TopBar" type="ColorRect" parent="HUDLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 22.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="HUDLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SkipHint" type="Label" parent="HUDLayer/BottomBar"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_right = -10.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.84, 0.9, 0.85)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "[SPACE] TO CHOICE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ChoiceHintLabel" type="Label" parent="HUDLayer/BottomBar"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.95, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "LMB / SPACE — CHOOSE ENDING"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndingBanner" type="Control" parent="HUDLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EndingTitle" type="Label" parent="HUDLayer/EndingBanner"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 48.0
+offset_bottom = 118.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 32
+text = "SHIFT ALLOWED"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="EndingSubtitle" type="Label" parent="HUDLayer/EndingBanner"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 122.0
+offset_right = -16.0
+offset_bottom = 166.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.94, 0.98, 0.95)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ReturnMenuButton" type="Button" parent="HUDLayer/EndingBanner"]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 178.0
+offset_right = 96.0
+offset_bottom = 210.0
+grow_horizontal = 2
+theme = ExtResource("3_theme")
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "MAIN MENU"
+
+[node name="FlashRect" type="ColorRect" parent="HUDLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
+[node name="FadeRect" type="ColorRect" parent="HUDLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

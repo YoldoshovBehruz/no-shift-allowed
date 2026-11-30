@@ -1,0 +1,76 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://entities/props/weapon_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Actor/Character/Shadow.png" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/FX/Magic/Circle/SpriteSheetWhite.png" id="3_halo"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Items/Weapons/MagicWand/Sprite.png" id="4_wand"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="5_font"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 14.0
+
+[sub_resource type="Gradient" id="Gradient_sparkles"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.55, 0.95, 1, 0, 0.85, 1, 1, 0.95, 0.4, 0.85, 1, 0)
+
+[node name="WeaponPickup" type="Area2D"]
+z_index = 4
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.55)
+position = Vector2(0, 6)
+scale = Vector2(1.2, 0.8)
+texture = ExtResource("2_shadow")
+
+[node name="Halo" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(0.55, 1.15, 1.35, 0.65)
+position = Vector2(0, -10)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_halo")
+hframes = 4
+
+[node name="WeaponSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -10)
+rotation = -0.35
+texture = ExtResource("4_wand")
+
+[node name="Sparkles" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -10)
+amount = 10
+lifetime = 0.9
+preprocess = 0.5
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(8, 6)
+direction = Vector2(0, -1)
+spread = 36.0
+gravity = Vector2(0, -5)
+initial_velocity_min = 6.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_sparkles")
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = -48.0
+offset_top = -27.0
+offset_right = 48.0
+offset_bottom = -13.0
+theme_override_colors/font_color = Color(0.75, 0.96, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 8
+text = "[TUNING FORK]"
+horizontal_alignment = 1

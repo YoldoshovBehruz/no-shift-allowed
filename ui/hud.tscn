@@ -1,0 +1,436 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://ui/hud.gd" id="1_hud_script"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="2_main_theme"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeMetal3/nine_path_panel.png" id="3_panel_metal3"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeMetal2/nine_path_panel.png" id="4_panel_metal2"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeRed/nine_path_panel.png" id="5_panel_red"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Theme Wood/nine_path_panel_2.png" id="6_panel_wood2"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Receptacle/LifeBarMiniUnder.png" id="7_bar_bg"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Receptacle/LifeBarMiniProgress.png" id="8_boss_fill"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Receptacle/Receptacle Rectangle/ProgressWhite.png" id="9_prog_white"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Emote/emote11.png" id="10_emote_pastel"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Emote/emote25.png" id="11_emote_q"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Emote/emote29.png" id="12_emote_star"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Mouse/MouseButtonRight.png" id="13_mouse_r"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/KeyL.png" id="14_key_l"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/KeySpace.png" id="15_key_space"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Mouse/MouseButtonLeft.png" id="16_mouse_l"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/KeyK.png" id="17_key_k"]
+[ext_resource type="Shader" path="res://core/shaders/damage_vignette.gdshader" id="18_vignette_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = ExtResource("18_vignette_shader")
+shader_parameter/intensity = 0.0
+shader_parameter/vignette_color = Color(0.95, 0.12, 0.18, 0.72)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_metal3"]
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+texture = ExtResource("3_panel_metal3")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_metal2"]
+content_margin_left = 5.0
+content_margin_top = 4.0
+content_margin_right = 5.0
+content_margin_bottom = 4.0
+texture = ExtResource("4_panel_metal2")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.7, 0.75, 0.85, 0.96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_key_badge"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+texture = ExtResource("3_panel_metal3")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.95, 0.9, 1.0, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_boss_panel"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("5_panel_red")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(0.78, 0.56, 0.66, 0.96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_bg"]
+texture = ExtResource("7_bar_bg")
+texture_margin_left = 2.0
+texture_margin_top = 1.0
+texture_margin_right = 2.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_white"]
+texture = ExtResource("9_prog_white")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
+modulate_color = Color(0.45, 0.92, 1.0, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_boss_fill"]
+texture = ExtResource("8_boss_fill")
+texture_margin_left = 2.0
+texture_margin_top = 1.0
+texture_margin_right = 2.0
+texture_margin_bottom = 1.0
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_hud_script")
+
+[node name="DamageVignette" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftStack" type="VBoxContainer" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 132.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme = ExtResource("2_main_theme")
+theme_override_constants/separation = 3
+
+[node name="HpPanel" type="PanelContainer" parent="TopLeftStack"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_metal3")
+
+[node name="HeartsBox" type="GridContainer" parent="TopLeftStack/HpPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 5
+
+[node name="PhaseBadge" type="PanelContainer" parent="TopLeftStack"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_metal3")
+
+[node name="PhaseRow" type="HBoxContainer" parent="TopLeftStack/PhaseBadge"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="PhaseEmote" type="TextureRect" parent="TopLeftStack/PhaseBadge/PhaseRow"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("10_emote_pastel")
+stretch_mode = 2
+
+[node name="PhaseLabel" type="Label" parent="TopLeftStack/PhaseBadge/PhaseRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[ PASTEL ]"
+
+[node name="ShiftPanel" type="PanelContainer" parent="TopLeftStack"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_metal2")
+
+[node name="ShiftBox" type="HBoxContainer" parent="TopLeftStack/ShiftPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="ShiftIcon" type="TextureRect" parent="TopLeftStack/ShiftPanel/ShiftBox"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("11_emote_q")
+stretch_mode = 2
+
+[node name="KeyBadge" type="PanelContainer" parent="TopLeftStack/ShiftPanel/ShiftBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_key_badge")
+
+[node name="KeyLabel" type="Label" parent="TopLeftStack/ShiftPanel/ShiftBox/KeyBadge"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = " [ ] "
+
+[node name="ShiftBar" type="ProgressBar" parent="TopLeftStack/ShiftPanel/ShiftBox"]
+custom_minimum_size = Vector2(46, 6)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxTexture_bar_white")
+max_value = 3.0
+show_percentage = false
+
+[node name="ShiftPctLabel" type="Label" parent="TopLeftStack/ShiftPanel/ShiftBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0%"
+
+[node name="UpgradesRow" type="GridContainer" parent="TopLeftStack"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 5
+
+[node name="CapsPanel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -132.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("2_main_theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_metal3")
+
+[node name="CapsOuterRow" type="HBoxContainer" parent="CapsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="CapsEmote" type="TextureRect" parent="CapsPanel/CapsOuterRow"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("12_emote_star")
+stretch_mode = 2
+
+[node name="CapsBox" type="VBoxContainer" parent="CapsPanel/CapsOuterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="CapsLabel" type="Label" parent="CapsPanel/CapsOuterRow/CapsBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "CAPS: 0%"
+horizontal_alignment = 2
+
+[node name="CapsBar" type="ProgressBar" parent="CapsPanel/CapsOuterRow/CapsBox"]
+custom_minimum_size = Vector2(76, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxTexture_bar_white")
+show_percentage = false
+
+[node name="CapsInputIcons" type="HBoxContainer" parent="CapsPanel/CapsOuterRow"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="MouseRightIcon" type="TextureRect" parent="CapsPanel/CapsOuterRow/CapsInputIcons"]
+texture_filter = 1
+custom_minimum_size = Vector2(11, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_mouse_r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLIcon" type="TextureRect" parent="CapsPanel/CapsOuterRow/CapsInputIcons"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("14_key_l")
+stretch_mode = 2
+
+[node name="BossPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -96.0
+offset_top = 4.0
+offset_right = 96.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+theme = ExtResource("2_main_theme")
+theme_override_styles/panel = SubResource("StyleBoxTexture_boss_panel")
+
+[node name="BossBox" type="VBoxContainer" parent="BossPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="BossPanel/BossBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="CornerL" type="Label" parent="BossPanel/BossBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "┌"
+
+[node name="BossNameLabel" type="Label" parent="BossPanel/BossBox/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "BOSS"
+horizontal_alignment = 1
+
+[node name="CornerR" type="Label" parent="BossPanel/BossBox/TitleRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.55, 1)
+theme_override_font_sizes/font_size = 16
+text = "┐"
+
+[node name="BossHpBar" type="ProgressBar" parent="BossPanel/BossBox"]
+custom_minimum_size = Vector2(180, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxTexture_boss_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="BottomBar" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(464, 0)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -38.0
+offset_right = -8.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("2_main_theme")
+theme_override_constants/separation = 1
+
+[node name="ActLabel" type="Label" parent="BottomBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "ACT 1"
+
+[node name="HintRow" type="HBoxContainer" parent="BottomBar"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 3
+
+[node name="ShiftHintLabel" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "[ ] 3.0s"
+
+[node name="Sep1" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "|"
+
+[node name="SpaceIcon" type="TextureRect" parent="BottomBar/HintRow"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("15_key_space")
+stretch_mode = 2
+
+[node name="DashHintLabel" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "dash"
+
+[node name="Sep2" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "|"
+
+[node name="MouseLeftIcon" type="TextureRect" parent="BottomBar/HintRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(11, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("16_mouse_l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyKIcon" type="TextureRect" parent="BottomBar/HintRow"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("17_key_k")
+stretch_mode = 2
+
+[node name="ShootHintLabel" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "fire"
+
+[node name="Sep3" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "|"
+
+[node name="MouseRightIcon" type="TextureRect" parent="BottomBar/HintRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(11, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("13_mouse_r")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyLIcon" type="TextureRect" parent="BottomBar/HintRow"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("14_key_l")
+stretch_mode = 2
+
+[node name="UltHintLabel" type="Label" parent="BottomBar/HintRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "burst"

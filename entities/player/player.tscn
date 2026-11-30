@@ -1,0 +1,118 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://entities/player/player.gd" id="1_player_script"]
+[ext_resource type="Script" path="res://core/components/phase_listener.gd" id="2_phase_listener"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Items/Weapons/MagicWand/Sprite.png" id="3_wand"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/FX/Particle/Spark.png" id="4_spark"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/FX/Magic/Circle/SpriteSheetWhite.png" id="5_circle"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/FX/Magic/Circle/SpriteSheetSpark2.png" id="6_spark2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_absorb"]
+radius = 14.0
+
+[sub_resource type="Curve" id="Curve_dust_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.25), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dust_alpha"]
+colors = PackedColorArray(1, 1, 1, 0.75, 1, 1, 1, 0)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_player_script")
+
+[node name="ShiftCircle" type="Sprite2D" parent="."]
+visible = false
+z_index = -1
+texture_filter = 1
+texture = ExtResource("5_circle")
+hframes = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(0, 5)
+
+[node name="WeaponSprite" type="Sprite2D" parent="WeaponPivot"]
+texture_filter = 1
+position = Vector2(4, 0)
+offset = Vector2(3, 0)
+texture = ExtResource("3_wand")
+
+[node name="MuzzleFlash" type="Sprite2D" parent="WeaponPivot"]
+visible = false
+texture_filter = 1
+position = Vector2(15, 0)
+texture = ExtResource("4_spark")
+hframes = 7
+frame = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 80
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="HitboxDot" type="ColorRect" parent="Hurtbox"]
+offset_left = -1.5
+offset_top = -1.5
+offset_right = 1.5
+offset_bottom = 1.5
+mouse_filter = 2
+color = Color(1, 0.2, 0.4, 1)
+
+[node name="AbsorbZone" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AbsorbZone"]
+shape = SubResource("CircleShape2D_absorb")
+
+[node name="PhaseListener" type="Node" parent="."]
+script = ExtResource("2_phase_listener")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="PerfectFlash" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+texture_filter = 1
+texture = ExtResource("6_spark2")
+hframes = 5
+
+[node name="FootDust" type="CPUParticles2D" parent="."]
+z_index = -1
+position = Vector2(0, 6)
+emitting = false
+amount = 14
+lifetime = 0.4
+randomness = 0.5
+local_coords = false
+emission_shape = 3
+emission_rect_extents = Vector2(5, 2.5)
+direction = Vector2(0, -1)
+spread = 150.0
+gravity = Vector2(0, -8)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+damping_min = 12.0
+damping_max = 24.0
+scale_amount_min = 1.5
+scale_amount_max = 3.2
+scale_amount_curve = SubResource("Curve_dust_scale")
+color = Color(0.95, 0.9, 0.78, 0.75)
+color_ramp = SubResource("Gradient_dust_alpha")

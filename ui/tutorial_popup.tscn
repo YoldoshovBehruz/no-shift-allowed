@@ -1,0 +1,116 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/tutorial_popup.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="2_theme"]
+
+[node name="TutorialPopup" type="CanvasLayer"]
+process_mode = 3
+layer = 100
+visible = false
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.03, 0.02, 0.06, 0.86)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("2_theme")
+
+[node name="Card" type="PanelContainer" parent="CenterContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(390, 196)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+texture_filter = 1
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "MOVEMENT & DASH"
+horizontal_alignment = 1
+
+[node name="ContentRow" type="HBoxContainer" parent="CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="KeysPanel" type="VBoxContainer" parent="CenterContainer/Card/Margin/VBox/ContentRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(138, 85)
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="DioramaFrame" type="PanelContainer" parent="CenterContainer/Card/Margin/VBox/ContentRow"]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="DioramaClip" type="Control" parent="CenterContainer/Card/Margin/VBox/ContentRow/DioramaFrame"]
+texture_filter = 1
+clip_contents = true
+custom_minimum_size = Vector2(180, 85)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FloorBg" type="ColorRect" parent="CenterContainer/Card/Margin/VBox/ContentRow/DioramaFrame/DioramaClip"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.14, 1)
+
+[node name="FloorGrid" type="Node2D" parent="CenterContainer/Card/Margin/VBox/ContentRow/DioramaFrame/DioramaClip"]
+texture_filter = 1
+
+[node name="DioramaStage" type="Node2D" parent="CenterContainer/Card/Margin/VBox/ContentRow/DioramaFrame/DioramaClip"]
+process_mode = 3
+texture_filter = 1
+
+[node name="CaptionLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(356, 0)
+layout_mode = 2
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 16
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueLabel" type="Label" parent="CenterContainer/Card/Margin/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(356, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 16
+text = "PRESS [SPACE] OR [ENTER] TO CONTINUE"
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -1,0 +1,74 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://entities/props/shift_unlock_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Actor/Character/Shadow.png" id="2_shadow"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/FX/Magic/Circle/SpriteSheetSpark.png" id="3_ring"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Items/Scroll/ScrollThunder.png" id="4_scroll"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="5_font"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_seal"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="Gradient_sparkles"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 0.65, 0.95, 0, 0.75, 0.96, 1, 0.95, 0.45, 0.85, 1, 0)
+
+[node name="ShiftUnlockPickup" type="Area2D"]
+z_index = 5
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_seal")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture_filter = 1
+modulate = Color(1, 1, 1, 0.58)
+position = Vector2(0, 7)
+scale = Vector2(1.4, 0.85)
+texture = ExtResource("2_shadow")
+
+[node name="MagicRing" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -12)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_ring")
+hframes = 4
+
+[node name="SealSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -12)
+texture = ExtResource("4_scroll")
+
+[node name="Sparkles" type="CPUParticles2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -12)
+amount = 14
+lifetime = 1.0
+preprocess = 0.5
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(10, 8)
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -7)
+initial_velocity_min = 7.0
+initial_velocity_max = 15.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_sparkles")
+
+[node name="SealLabel" type="Label" parent="."]
+offset_left = -36.0
+offset_top = -35.0
+offset_right = 36.0
+offset_bottom = -21.0
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.02, 0.04, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 8
+text = "[ ]"
+horizontal_alignment = 1

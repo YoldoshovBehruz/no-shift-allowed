@@ -1,0 +1,114 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://cutscenes_25d/act2_to_3_cutscene.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="2_font"]
+
+[sub_resource type="Environment" id="Environment_threshold"]
+background_mode = 1
+background_color = Color(0.07, 0.04, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.38, 0.62, 1)
+ambient_light_energy = 0.50
+tonemap_mode = 0
+tonemap_exposure = 1.0
+tonemap_white = 1.0
+glow_enabled = false
+fog_enabled = true
+fog_light_color = Color(0.10, 0.05, 0.16, 1)
+fog_density = 0.014
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dof"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 13.0
+dof_blur_far_transition = 4.5
+dof_blur_near_enabled = false
+dof_blur_amount = 0.09
+
+[node name="Act2To3Cutscene" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_threshold")
+camera_attributes = SubResource("CameraAttributesPractical_dof")
+
+[node name="SanctumLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.882948, -0.313939, 0.348995, 0, 0.743145, 0.669131, -0.469472, -0.590808, 0.656158, 0, 8, 0)
+light_color = Color(0.76, 0.72, 0.96, 1)
+light_energy = 0.65
+shadow_enabled = true
+shadow_opacity = 0.55
+shadow_bias = 0.05
+
+[node name="AbyssLight" type="OmniLight3D" parent="."]
+position = Vector3(1.5, -2.8, 0)
+light_color = Color(1, 0.16, 0.35, 1)
+light_energy = 1.8
+omni_range = 12.0
+
+[node name="SealBreakLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.3, 1.2, 0.4)
+light_color = Color(1, 0.28, 0.5, 1)
+light_energy = 0.8
+omni_range = 6.5
+
+[node name="ShiftFlashLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.5, 1, 0.3)
+light_color = Color(0.55, 0.95, 1, 1)
+light_energy = 0.0
+omni_range = 7.5
+
+[node name="MainCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.961262, 0.275637, 0, -0.275637, 0.961262, -4.2, 2.5, 5.8)
+current = true
+fov = 38.0
+
+[node name="CorridorLayer" type="Node3D" parent="."]
+
+[node name="AbyssLayer" type="Node3D" parent="."]
+
+[node name="PlatformLayer" type="Node3D" parent="."]
+
+[node name="ActorsLayer" type="Node3D" parent="."]
+
+[node name="FxLayer" type="Node3D" parent="."]
+
+[node name="CinematicUI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopBar" type="ColorRect" parent="CinematicUI"]
+offset_top = -28.0
+offset_right = 480.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="CinematicUI"]
+offset_top = 270.0
+offset_right = 480.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SkipHint" type="Label" parent="CinematicUI/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.65)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "SPACE / ESC — SKIP"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="CinematicUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

@@ -1,0 +1,116 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://cutscenes_25d/act0_to_1_cutscene.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="2_font"]
+
+[sub_resource type="Environment" id="Environment_awakening"]
+background_mode = 1
+background_color = Color(0.54, 0.74, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.6, 0.72, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 0
+tonemap_exposure = 1.0
+tonemap_white = 1.0
+glow_enabled = false
+fog_enabled = true
+fog_light_color = Color(0.58, 0.7, 0.84, 1)
+fog_density = 0.015
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dof"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 9.0
+dof_blur_far_transition = 3.5
+dof_blur_near_enabled = true
+dof_blur_near_distance = 3.2
+dof_blur_near_transition = 1.6
+dof_blur_amount = 0.16
+
+[node name="Act0To1Cutscene" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_awakening")
+camera_attributes = SubResource("CameraAttributesPractical_dof")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.882948, -0.313939, 0.348995, 0, 0.743145, 0.669131, -0.469472, -0.590808, 0.656158, 0, 7, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 0.85
+shadow_enabled = true
+shadow_opacity = 0.55
+shadow_bias = 0.05
+
+[node name="HeroCyanLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.4, 0.8, 0.9)
+light_color = Color(0.28, 0.92, 1, 1)
+light_energy = 0.0
+omni_range = 3.5
+
+[node name="HeroCrimsonLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.4, 1.1, -0.8)
+light_color = Color(1, 0.24, 0.45, 1)
+light_energy = 0.0
+omni_range = 3.5
+
+[node name="TransformFlashLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.4, 0.9, 0.5)
+light_color = Color(0.75, 0.96, 1, 1)
+light_energy = 0.0
+omni_range = 10.0
+
+[node name="MainCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -3.35, 0.42, 2.35)
+current = true
+fov = 38.0
+
+[node name="Ground" type="Node3D" parent="."]
+
+[node name="BackgroundLayer" type="Node3D" parent="."]
+
+[node name="MidgroundLayer" type="Node3D" parent="."]
+
+[node name="ForegroundLayer" type="Node3D" parent="."]
+
+[node name="FxLayer" type="Node3D" parent="."]
+
+[node name="CinematicUI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="TopBar" type="ColorRect" parent="CinematicUI"]
+offset_top = -28.0
+offset_right = 480.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="CinematicUI"]
+offset_top = 270.0
+offset_right = 480.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SkipHint" type="Label" parent="CinematicUI/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.65)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "SPACE / ESC — SKIP"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="CinematicUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

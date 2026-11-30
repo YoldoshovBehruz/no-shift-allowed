@@ -1,0 +1,101 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/game_over_screen.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="2_theme"]
+
+[node name="GameOverScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 40
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.02, 0.04, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(310, 214)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+layout_mode = 2
+text = "SILENCED"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+text = "protocol of silence executed"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="StatsBox" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RoomsLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/StatsBox"]
+texture_filter = 1
+layout_mode = 2
+text = "Rooms cleared: 0"
+horizontal_alignment = 1
+
+[node name="EnemiesLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/StatsBox"]
+texture_filter = 1
+layout_mode = 2
+text = "Enemies defeated: 0"
+horizontal_alignment = 1
+
+[node name="ShiftsLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/StatsBox"]
+texture_filter = 1
+layout_mode = 2
+text = "Transitions: 0"
+horizontal_alignment = 1
+
+[node name="ButtonsBox" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RetryButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox/ButtonsBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "RETRY ACT"
+
+[node name="NewGameButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox/ButtonsBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "NEW RUN"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox/ButtonsBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "MAIN MENU"

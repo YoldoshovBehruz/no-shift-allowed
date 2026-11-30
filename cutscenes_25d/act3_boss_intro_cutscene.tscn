@@ -1,0 +1,120 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://cutscenes_25d/act3_boss_intro_cutscene.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="2_font"]
+
+[sub_resource type="Environment" id="Environment_sanctum"]
+background_mode = 1
+background_color = Color(0.08, 0.04, 0.13, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.38, 0.62, 1)
+ambient_light_energy = 0.52
+tonemap_mode = 0
+tonemap_exposure = 1.0
+tonemap_white = 1.0
+glow_enabled = false
+fog_enabled = true
+fog_light_color = Color(0.11, 0.05, 0.17, 1)
+fog_density = 0.015
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dof"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 13.5
+dof_blur_far_transition = 4.5
+dof_blur_near_enabled = false
+dof_blur_amount = 0.09
+
+[node name="Act3BossIntroCutscene" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sanctum")
+camera_attributes = SubResource("CameraAttributesPractical_dof")
+
+[node name="SanctumLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.882948, -0.313939, 0.348995, 0, 0.743145, 0.669131, -0.469472, -0.590808, 0.656158, 0, 8, 0)
+light_color = Color(0.75, 0.72, 0.95, 1)
+light_energy = 0.65
+shadow_enabled = true
+shadow_opacity = 0.55
+shadow_bias = 0.05
+
+[node name="AbyssLightLeft" type="OmniLight3D" parent="."]
+position = Vector3(-2.5, -2.5, 0)
+light_color = Color(1, 0.18, 0.35, 1)
+light_energy = 1.6
+omni_range = 10.0
+
+[node name="AbyssLightRight" type="OmniLight3D" parent="."]
+position = Vector3(4.5, -2.5, 0)
+light_color = Color(1, 0.18, 0.35, 1)
+light_energy = 1.6
+omni_range = 10.0
+
+[node name="AltarLight" type="OmniLight3D" parent="."]
+position = Vector3(6, 1.5, 0.4)
+light_color = Color(1, 0.22, 0.38, 1)
+light_energy = 1.5
+omni_range = 8.5
+
+[node name="ShiftFlashLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.2, 1, 0.3)
+light_color = Color(0.55, 0.95, 1, 1)
+light_energy = 0.0
+omni_range = 7.5
+
+[node name="MainCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.936672, 0.350207, 0, -0.350207, 0.936672, -4.8, 2.8, 5.8)
+current = true
+fov = 38.0
+
+[node name="BridgeLayer" type="Node3D" parent="."]
+
+[node name="AbyssLayer" type="Node3D" parent="."]
+
+[node name="ActorsLayer" type="Node3D" parent="."]
+
+[node name="FxLayer" type="Node3D" parent="."]
+
+[node name="CinematicUI" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 10
+
+[node name="TopBar" type="ColorRect" parent="CinematicUI"]
+offset_top = -28.0
+offset_right = 480.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="BottomBar" type="ColorRect" parent="CinematicUI"]
+offset_top = 270.0
+offset_right = 480.0
+offset_bottom = 298.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="SkipHint" type="Label" parent="CinematicUI/BottomBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.65)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+text = "SPACE / ESC — SKIP"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FadeRect" type="ColorRect" parent="CinematicUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

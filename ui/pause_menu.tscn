@@ -1,0 +1,127 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/pause_menu.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="2_theme"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 35
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.06, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(260, 212)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+layout_mode = 2
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="CenterContainer/Panel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MusicLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/MusicRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+text = "MUSIC"
+
+[node name="MusicSlider" type="HSlider" parent="CenterContainer/Panel/MarginContainer/VBox/MusicRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(110, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MusicValue" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/MusicRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="CenterContainer/Panel/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SfxLabel" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/SfxRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(68, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="SfxSlider" type="HSlider" parent="CenterContainer/Panel/MarginContainer/VBox/SfxRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(110, 16)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SfxValue" type="Label" parent="CenterContainer/Panel/MarginContainer/VBox/SfxRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="LanguageButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "LANGUAGE: EN"
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "RESUME"
+
+[node name="RetryButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "RESTART ACT"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/Panel/MarginContainer/VBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+text = "MAIN MENU"

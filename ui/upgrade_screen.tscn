@@ -1,0 +1,281 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://ui/upgrade_screen.gd" id="1_upg_script"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="2_main_theme"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeMetal3/nine_path_panel.png" id="3_metal3"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeMetal2/nine_path_panel.png" id="4_metal2"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeDark/nine_path_panel.png" id="5_dark"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/Key1.png" id="6_key1"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/Key2.png" id="7_key2"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Input/Keyboard/Key3.png" id="8_key3"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_main_panel"]
+content_margin_left = 7.0
+content_margin_top = 6.0
+content_margin_right = 7.0
+content_margin_bottom = 6.0
+texture = ExtResource("3_metal3")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_normal"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("4_metal2")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.58, 0.62, 0.72, 0.96)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_hover"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("3_metal3")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(1.22, 1.1, 0.68, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card_pressed"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("5_dark")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(0.8, 0.85, 0.95, 1.0)
+
+[node name="UpgradeScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 90
+visible = false
+script = ExtResource("1_upg_script")
+
+[node name="DimBg" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.06, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_main_theme")
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_main_panel")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "SEALS OF CHANGE — CHOOSE A GIFT"
+horizontal_alignment = 1
+
+[node name="CardsRow" type="HBoxContainer" parent="CenterContainer/MainPanel/VBox"]
+custom_minimum_size = Vector2(456, 160)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Card1" type="Button" parent="CenterContainer/MainPanel/VBox/CardsRow"]
+custom_minimum_size = Vector2(148, 160)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_card_hover")
+text = ""
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/MainPanel/VBox/CardsRow/Card1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/MainPanel/VBox/CardsRow/Card1/Margin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 5
+
+[node name="KeyIcon" type="TextureRect" parent="CenterContainer/MainPanel/VBox/CardsRow/Card1/Margin/Content"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("6_key1")
+stretch_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/VBox/CardsRow/Card1/Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878431, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DescLabel" type="Label" parent="CenterContainer/MainPanel/VBox/CardsRow/Card1/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Card2" type="Button" parent="CenterContainer/MainPanel/VBox/CardsRow"]
+custom_minimum_size = Vector2(148, 160)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_card_hover")
+text = ""
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/MainPanel/VBox/CardsRow/Card2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/MainPanel/VBox/CardsRow/Card2/Margin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 5
+
+[node name="KeyIcon" type="TextureRect" parent="CenterContainer/MainPanel/VBox/CardsRow/Card2/Margin/Content"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("7_key2")
+stretch_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/VBox/CardsRow/Card2/Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878431, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DescLabel" type="Label" parent="CenterContainer/MainPanel/VBox/CardsRow/Card2/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Card3" type="Button" parent="CenterContainer/MainPanel/VBox/CardsRow"]
+custom_minimum_size = Vector2(148, 160)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_card_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_card_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_card_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_card_hover")
+text = ""
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer/MainPanel/VBox/CardsRow/Card3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 6
+
+[node name="Content" type="VBoxContainer" parent="CenterContainer/MainPanel/VBox/CardsRow/Card3/Margin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 5
+
+[node name="KeyIcon" type="TextureRect" parent="CenterContainer/MainPanel/VBox/CardsRow/Card3/Margin/Content"]
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("8_key3")
+stretch_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/VBox/CardsRow/Card3/Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878431, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.03, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DescLabel" type="Label" parent="CenterContainer/MainPanel/VBox/CardsRow/Card3/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="CenterContainer/MainPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.85, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Click a card or press 1 / 2 / 3"
+horizontal_alignment = 1

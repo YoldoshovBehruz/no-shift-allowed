@@ -1,0 +1,158 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://ui/loading_screen.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/main_theme.tres" id="2_theme"]
+[ext_resource type="FontFile" path="res://assets/Comic Sans MS Pixel.ttf" id="3_font"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Theme/Wip/ThemeMetal3/nine_path_panel.png" id="4_panel_tex"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Ui/Receptacle/LifeBarMiniUnder.png" id="5_bar_bg"]
+[ext_resource type="Texture2D" path="res://assets/Ninja Adventure - Asset Pack/Actor/Character/Inspector/SpriteSheet.png" id="6_inspector"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tip_panel"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("4_panel_tex")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+modulate_color = Color(0.92, 0.94, 1, 0.98)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bar_frame"]
+texture = ExtResource("5_bar_bg")
+texture_margin_left = 2.0
+texture_margin_top = 1.0
+texture_margin_right = 2.0
+texture_margin_bottom = 1.0
+
+[node name="LoadingScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 110
+visible = false
+script = ExtResource("1_script")
+
+[node name="RootControl" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("2_theme")
+
+[node name="Background" type="ColorRect" parent="RootControl"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.03, 0.09, 1)
+
+[node name="CenterBlock" type="VBoxContainer" parent="RootControl"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 40.0
+offset_top = 42.0
+offset_right = 440.0
+offset_bottom = 166.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LocationLabel" type="Label" parent="RootControl/CenterBlock"]
+texture_filter = 1
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.878431, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.02, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "THE FROZEN VALLEY"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TipPanel" type="PanelContainer" parent="RootControl/CenterBlock"]
+texture_filter = 1
+custom_minimum_size = Vector2(380, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_tip_panel")
+
+[node name="TipLabel" type="Label" parent="RootControl/CenterBlock/TipPanel"]
+texture_filter = 1
+custom_minimum_size = Vector2(356, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.964706, 0.898039, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.02, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BottomBlock" type="Control" parent="RootControl"]
+texture_filter = 1
+layout_mode = 1
+offset_left = 32.0
+offset_top = 190.0
+offset_right = 448.0
+offset_bottom = 252.0
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="RootControl/BottomBlock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 18.0
+offset_right = 310.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.964706, 0.898039, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.02, 0.08, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 16
+text = "[ ]ING..."
+vertical_alignment = 2
+
+[node name="RunnerSprite" type="Sprite2D" parent="RootControl/BottomBlock"]
+texture_filter = 1
+position = Vector2(394, 26)
+scale = Vector2(2, 2)
+texture = ExtResource("6_inspector")
+hframes = 4
+vframes = 7
+frame = 3
+
+[node name="ProgressBarFrame" type="Panel" parent="RootControl/BottomBlock"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 0.0
+offset_top = 44.0
+offset_right = 416.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_bar_frame")
+
+[node name="FillBar" type="ColorRect" parent="RootControl/BottomBlock/ProgressBarFrame"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 2.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(0.219608, 0.909804, 1, 1)

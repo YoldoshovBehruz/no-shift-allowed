@@ -1,0 +1,14 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Release / itch.io & build artifacts
+For itch/
+export_presets.cfg
+builds/
+export/
+*.exe
+*.pck
+*.zip
+output.txt
+*.py

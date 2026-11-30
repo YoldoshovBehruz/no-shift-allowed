@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://entities/bosses/boss_outpost_captain.gd" id="1_captain_script"]
+[ext_resource type="Script" path="res://core/components/health_component.gd" id="2_health_comp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_captain"]
+radius = 12.0
+
+[node name="BossOutpostCaptain" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_captain_script")
+boss_name = "Outpost Captain"
+max_hp = 120.0
+enemy_phase = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+
+[node name="FallbackPolygon" type="Polygon2D" parent="."]
+visible = false
+color = Color(0.95, 0.28, 0.32, 1)
+polygon = PackedVector2Array(0, -13, 10, -8, 12, 0, 10, 10, 0, 13, -10, 10, -12, 0, -10, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_captain")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CircleShape2D_captain")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health_comp")
+max_hp = 120.0
+enemy_phase = 2
